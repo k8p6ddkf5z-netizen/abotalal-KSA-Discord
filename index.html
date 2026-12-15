@@ -3,134 +3,535 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101010" />
-  <meta name="description" content="بوابة وزارة العدل للخدمات والتقديمات الإلكترونية." />
-  <title>وزارة العدل | البوابة الإلكترونية</title>
+  <meta name="theme-color" content="#0f2d2a" />
+  <title>بوابة التقديم | وزارة العدل</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #111111;
-      --panel: #102719;
-      --panel-hover: #153321;
-      --green: #159447;
-      --gold: #d7b52d;
-      --text: #f3f1ec;
-      --muted: #b6b6b3;
-      --line: rgba(255,255,255,.09);
-      --header: #252525;
+      --bg: #f5f2ea;
+      --bg-soft: #efe9db;
+      --panel: #ffffff;
+      --panel-alt: #f8f5f0;
+      --primary: #0f2d2a;
+      --primary-2: #183f39;
+      --accent: #c7a35c;
+      --accent-soft: #e8d7a8;
+      --text: #1d2a27;
+      --muted: #66736f;
+      --line: #e4dfd4;
+      --success: #1c6e4a;
+      --success-bg: #e9f7ee;
+      --warning: #b77a2a;
+      --warning-bg: #fff3dc;
+      --shadow: rgba(18, 35, 31, 0.08);
+      --loader-bg: linear-gradient(135deg, #0f2d2a 0%, #183f39 100%);
     }
-    body[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f3f2ed;
-      --panel: #e5f1e7;
-      --panel-hover: #d8eadc;
-      --green: #087c3d;
-      --gold: #98750d;
-      --text: #202820;
-      --muted: #536057;
-      --line: rgba(20,40,30,.14);
-      --header: #fff;
+
+    body[data-theme="dark"] {
+      --bg: #111a1a;
+      --bg-soft: #1a2524;
+      --panel: #1d2a2a;
+      --panel-alt: #162222;
+      --primary: #e7d8b4;
+      --primary-2: #f0e3c4;
+      --accent: #d4b06d;
+      --accent-soft: rgba(212, 176, 109, 0.18);
+      --text: #edf4ef;
+      --muted: #b9c9c4;
+      --line: rgba(255,255,255,0.08);
+      --success: #7bd6a7;
+      --success-bg: rgba(34, 129, 81, 0.15);
+      --warning: #f3d08a;
+      --warning-bg: rgba(202, 144, 49, 0.15);
+      --shadow: rgba(0, 0, 0, 0.25);
+      --loader-bg: linear-gradient(135deg, #0b1717 0%, #1c2c2a 100%);
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image: radial-gradient(rgba(215,181,45,.13) 1px, transparent 1px);
-      background-size: 48px 48px;
       font-family: Tahoma, Arial, sans-serif;
-      transition: background-color .25s ease, color .25s ease;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s ease, color 0.3s ease;
     }
+
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--header) 94%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 1.1rem; font-weight: 800; }
-    .brand-icon { color: var(--gold); font-size: 1.7rem; }
-    .nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .nav a { color: var(--muted); font-size: .92rem; }
-    .nav a:hover { color: var(--gold); }
-    .theme-toggle { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); color: var(--text); cursor: pointer; }
-    .hero { padding: 58px 0 64px; background: linear-gradient(135deg,rgba(15,76,43,.76),rgba(17,17,17,.92)); border-bottom: 3px solid var(--gold); }
-    .eyebrow { color: var(--gold); font-weight: 700; }
-    h1 { margin: 14px 0 12px; font-size: clamp(2rem,5vw,3.4rem); line-height: 1.4; }
-    .hero-copy { max-width: 720px; margin: 0; color: var(--muted); line-height: 2; font-size: 1.05rem; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; }
-    .button.secondary { background: transparent; border: 1px solid var(--line); }
-    .button:disabled { width: 100%; border: 1px solid var(--line); background: #383838; color: #b8b8b8; cursor: not-allowed; opacity: .8; }
-    main { padding: 24px 0 66px; }
-    section { margin-top: 40px; }
-    .section-head { margin-bottom: 22px; }
-    .section-head h2 { margin: 0 0 8px; font-size: clamp(1.7rem,5vw,3rem); line-height: 1.4; }
-    .section-head p { margin: 0; color: var(--muted); line-height: 1.8; }
-    .cards-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-    .card, .leader-card, .rank-card, .position-card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    img, svg { display: block; max-width: 100%; }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: var(--loader-bg);
+      color: #fff;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-    .card:hover, .leader-card:hover, .rank-card:hover, .position-card:hover { transform: translateY(-3px); background: var(--panel-hover); border-color: rgba(215,181,45,.45); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .card-icon { font-size: 1.5rem; }
-    .status { padding: 6px 11px; border-radius: 999px; background: rgba(45,180,104,.14); color: #75d49a; font-size: .82rem; font-weight: 700; }
-    .status.soon { color: #e4c867; background: rgba(215,181,45,.13); }
-    .status.closed { color: #f0a3a3; background: rgba(190,55,55,.16); }
-    .card h3 { margin: 18px 0 10px; font-size: 1.25rem; }
-    .card p, .rank-card p, .position-card p { margin: 0; color: var(--muted); line-height: 1.9; }
-    .card p { min-height: 54px; margin-bottom: 18px; }
-    .card .button { width: 100%; }
-    .leaders-grid, .ranks-grid, .positions-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
-    /* Leadership cards follow the supplied reference while keeping the existing names unchanged. */
-    .leader-card {
-      min-height: 245px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 30px 24px; border: 0; border-right: 12px solid var(--green); border-radius: 24px;
-      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .leader-card .avatar { margin-bottom: 17px; font-size: 2rem; line-height: 1; }
-    .leader-card h3 { margin: 0 0 10px; font-size: clamp(1.25rem,3vw,1.8rem); }
-    .leader-card p { margin: 0; color: var(--text); font-size: clamp(1.15rem,3vw,1.55rem); line-height: 1.8; font-weight: 700; }
-    .ranks-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .rank-card { border-right: 4px solid var(--green); }
-    .rank-card h3, .position-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
-    .phase-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 0; list-style: none; }
-    .phase-list li { padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); font-weight: 700; }
-    .phase-list span { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 9px; border-radius: 9px; background: rgba(215,181,45,.15); color: var(--gold); }
-    .position-card { text-align: center; }
-    .position-card .avatar { margin-bottom: 15px; color: var(--gold); font-size: 2rem; }
-    .footer { margin-top: 20px; padding: 36px 20px 46px; background: #050505; color: #fff; text-align: center; border-top: 2px solid var(--gold); }
-    .footer h2 { margin: 0 0 22px; font-size: 1.8rem; }
-    .footer p { margin: 12px 0; font-size: 1.1rem; line-height: 1.8; font-weight: 700; }
-    .footer .gold { color: var(--gold); }
-    @media (max-width: 850px) {
-      .leaders-grid, .positions-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+    .loader-spinner {
+      width: 88px;
+      height: 88px;
+      border: 5px solid rgba(255,255,255,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1.4s linear infinite;
+      margin-bottom: 20px;
     }
+
+    .loader-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .loader-subtitle {
+      margin: 8px 0 0;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.92rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 45, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.94rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover { color: var(--accent); }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: #fff;
+      padding: 76px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero::before {
+      width: 380px;
+      height: 380px;
+      right: -120px;
+      bottom: -180px;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      left: 10%;
+      top: -70px;
+      opacity: 0.4;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent-soft);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 0.9rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      line-height: 1.4;
+      font-size: clamp(2.1rem, 4vw, 3.7rem);
+      max-width: 700px;
+    }
+
+    .hero-copy {
+      margin: 0;
+      max-width: 620px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.9;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .button.secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+    }
+
+    main {
+      padding: 52px 0 70px;
+    }
+
+    section {
+      margin-top: 38px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: clamp(1.6rem, 2vw, 2.1rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 14px 30px var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: var(--bg-soft);
+      font-size: 1.35rem;
+    }
+
+    .status {
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status.open {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status.soon {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .card h3 {
+      margin: 18px 0 10px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      min-height: 60px;
+    }
+
+    .card .button {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
+      color: var(--primary);
+    }
+
+    .leaders-grid,
+    .ranks-grid,
+    .positions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .leader-card,
+    .rank-card,
+    .position-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 22px var(--shadow);
+    }
+
+    .leader-card .avatar,
+    .position-card .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(199,163,92,0.2));
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .leader-card h3,
+    .rank-card h3,
+    .position-card h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .leader-card p,
+    .rank-card p,
+    .position-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .phase-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .phase-list li {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .phase-list li span {
+      display: inline-block;
+      min-width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--primary);
+      margin-left: 10px;
+      font-size: 0.8rem;
+    }
+
+    .note-box {
+      margin-top: 26px;
+      padding: 16px 18px;
+      border-right: 4px solid var(--accent);
+      background: var(--warning-bg);
+      color: var(--text);
+      border-radius: 10px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      background: #0f2d2a;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 24px 18px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid,
+      .leaders-grid,
+      .ranks-grid,
+      .positions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 640px) {
-      .container { width: min(100% - 28px, 540px); }
-      .header-inner { min-height: 68px; gap: 10px; }
-      .brand { font-size: .95rem; }
-      .nav { justify-content: flex-end; gap: 8px 12px; }
-      .nav a { font-size: .76rem; }
-      .theme-toggle { width: 36px; height: 36px; }
-      .hero { padding: 42px 0 48px; }
-      main { padding-top: 20px; }
-      section { margin-top: 34px; }
-      .cards-grid, .leaders-grid, .ranks-grid, .positions-grid, .phase-list { grid-template-columns: 1fr; }
-      .leader-card { min-height: 250px; margin-inline: -4px; border-right-width: 12px; }
-      .card, .leader-card, .rank-card, .position-card { padding: 22px; }
-      .card p { min-height: 0; }
+      .site-header .container {
+        min-height: 68px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .nav a {
+        font-size: 0.82rem;
+      }
+
+      .cards-grid,
+      .leaders-grid,
+      .ranks-grid,
+      .positions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 62px 0 72px;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
-<body data-theme="dark">
+<body data-theme="light">
+  <div class="loader" id="loader" aria-live="polite" aria-label="جاري التحميل">
+    <div class="loader-spinner" aria-hidden="true"></div>
+    <p class="loader-title">قيد التحميل</p>
+    <p class="loader-subtitle">نجهز الصفحة، يرجى الانتظار...</p>
+  </div>
+
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#الرئيسية" class="brand"><span class="brand-icon" aria-hidden="true">⚖</span><span>وزارة العدل</span></a>
+    <div class="container">
+      <a href="#الرئيسية" class="brand" aria-label="العودة للرئيسية">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 9v43M20 55h24M16 17h32M32 11 14 17m18-6 18 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="m14 18-8 17h16l-8-17Zm36 0-8 17h16l-8-17Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M6 35c1 5 15 5 16 0m20 0c1 5 15 5 16 0M23 52h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>بوابة التقديم</span>
+      </a>
+
       <nav class="nav" aria-label="القائمة الرئيسية">
-        <a href="#الرئيسية">الرئيسية</a><a href="#التقديمات">التقديمات</a><a href="#القيادات">القيادات</a>
-        <a href="#الرتب">الرتب</a><a href="#المناصب">المناصب</a>
+        <a href="#الرئيسية">الرئيسية</a>
+        <a href="#التقديمات">التقديمات</a>
+        <a href="#القيادات">القيادات</a>
+        <a href="#الرتب">الرتب</a>
+        <a href="#المناصب">المناصب</a>
         <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع الليلي/النهاري" title="تبديل الوضع">☀️</button>
       </nav>
     </div>
@@ -139,68 +540,185 @@
   <section class="hero" id="الرئيسية">
     <div class="container">
       <span class="eyebrow">الخدمات الإلكترونية</span>
-      <h1>بوابة وزارة العدل</h1>
-      <p class="hero-copy">بوابة إلكترونية للمتقدمين إلى الخدمات القضائية والوظيفية داخل الوزارة، مع عرض التقديمات والرتب والمناصب والقيادات.</p>
-      <div class="hero-actions"><a class="button" href="#التقديمات">استعرض التقديمات</a><a class="button secondary" href="#القيادات">عرض القيادات</a></div>
+      <h1>ابدأ طلبك بخطوات واضحة ومباشرة</h1>
+      <p class="hero-copy">بوابة إلكترونية للمتقدمين إلى الخدمات القضائية والوظيفية داخل الوزارة، مع عرض التقديمات المتاحة، الرتب، القيادات، والمناصب الرسمية.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#التقديمات">استعرض التقديمات</a>
+        <a class="button secondary" href="#القيادات">عرض القيادات</a>
+      </div>
     </div>
   </section>
 
-  <main><div class="container">
-    <section id="التقديمات">
-      <div class="section-head"><h2>حالة التقديمات</h2><p>اختر الخدمة المناسبة من الأزرار أدناه.</p></div>
-      <div class="cards-grid">
-        <article class="card"><div class="card-top"><span class="card-icon" aria-hidden="true">⚖️</span><span class="status closed">مغلق</span></div><h3>تقديم كلية المحاماة</h3><p>قدّم طلبك للانضمام إلى كلية المحاماة.</p><button class="button" type="button" disabled>مغلق</button></article>
-        <article class="card"><div class="card-top"><span class="card-icon" aria-hidden="true">🧑‍⚖️</span><span class="status soon">مفتوح</span></div><h3>تقديم كلية القضاء</h3><p>قدّم طلب الالتحاق بالمسار القضائي.</p><a class="button" href="https://forms.gle/ts79ja6SzWypwzPD9" target="_blank" rel="noopener noreferrer">التقديم لكلية القضاء</a></article>
-        <article class="card"><div class="card-top"><span class="card-icon" aria-hidden="true">🏛️</span><span class="status closed">مغلق</span></div><h3>تقديم وزارة العدل</h3><p>تابع فرص التقديم والانضمام إلى الوزارة.</p><button class="button" type="button" disabled>مغلق</button></article>
-        <article class="card"><div class="card-top"><span class="card-icon" aria-hidden="true">📄</span><span class="status">مفتوح</span></div><h3>تقديم قضية</h3><p>أرسل طلب تسجيل قضية لمراجعته.</p><a class="button" href="https://forms.gle/yYkVUrB4TEq2kE4y7" target="_blank" rel="noopener noreferrer">تقديم قضية</a></article>
-      </div>
-    </section>
+  <main>
+    <div class="container">
+      <section id="التقديمات">
+        <div class="section-head">
+          <h2>حالة التقديمات</h2>
+          <p>يمكنك إضافة الروابط مباشرة في البطاقات أدناه عند توفرها.</p>
+        </div>
 
-    <section id="القيادات">
-      <div class="section-head"><h2>قيادة وزارة العدل</h2><p>أسماء القيادات الحالية والمساحات المتاحة للوظائف الشاغرة.</p></div>
-      <div class="leaders-grid">
-        <article class="leader-card"><div class="avatar" aria-hidden="true">♛</div><h3>القيادة الحالية</h3><p>أبو عكس المطيري</p></article>
-        <article class="leader-card"><div class="avatar" aria-hidden="true">♟</div><h3>القيادة الحالية</h3><p>عبدالله الحربي</p></article>
-        <article class="leader-card"><div class="avatar" aria-hidden="true">⚖</div><h3>منصب شاغر</h3><p>اسم شاغر 2</p></article>
-      </div>
-    </section>
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">⚖️</div>
+              <span class="status open">مفتوح</span>
+            </div>
+            <h3>تقديم كليه المحاماه </h3>
+            <p>استخدم هذا النموذج عند رغبتك في تقديم طلب لممارسة المهنة في الوزارة.</p>
+            <a class="button" href="PUT_LINK_HERE" target="_blank" rel="noopener noreferrer">اضغط هنا لإضافة الرابط</a>
+          </article>
 
-    <section id="الرتب">
-      <div class="section-head"><h2>الرتب</h2><p>هيكل الرتب المتاحة في النظام الرسمي.</p></div>
-      <div class="ranks-grid">
-        <article class="rank-card"><h3>محامي</h3><p>الدرجة الأساسية في المسار المهني.</p></article>
-        <article class="rank-card"><h3>محامي متمكن</h3><p>مستوى إضافي يبرز الخبرة والتمر�� المهني.</p></article>
-        <article class="rank-card"><h3>محامي متمرس</h3><p>مستوى يتطلب خبرة عملية أكثر واستقرارًا في الأداء.</p></article>
-        <article class="rank-card"><h3>محامي خبير</h3><p>مستوى متقدم يمثل الخبرة القانونية العميقة.</p></article>
-      </div>
-    </section>
-    <section id="القضاة">
-      <div class="section-head"><h2>القضاة</h2><p>السلم الوظيفي للقضاة مع تصنيفات الخبرة والاختصاص.</p></div>
-      <ul class="phase-list"><li><span>1</span>قاضي</li><li><span>2</span>قاضي متمكن</li><li><span>3</span>قاضي متمرس</li><li><span>4</span>قاضي خبير</li><li><span>5</span>قاضي استئناف</li><li><span>6</span>رئيس محكمة</li></ul>
-    </section>
-    <section id="المناصب">
-      <div class="section-head"><h2>المناصب</h2><p>هيكل المناصب القيادية في الوزارة.</p></div>
-      <div class="positions-grid">
-        <article class="position-card"><div class="avatar" aria-hidden="true">♛</div><h3>وزير العدل</h3><p>المنصب الأول في القيادة العليا للوزارة.</p></article>
-        <article class="position-card"><div class="avatar" aria-hidden="true">♟</div><h3>نائب وزير العدل</h3><p>مساعد مباشر في القيادة التنفيذية والتنسيق الإداري.</p></article>
-        <article class="position-card"><div class="avatar" aria-hidden="true">⚖</div><h3>مستشار وزير العدل</h3><p>منصب استشاري يساعد في اتخاذ القرار وتوجيه السياسات.</p></article>
-      </div>
-    </section>
-  </div></main>
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🧑‍⚖️</div>
+              <span class="status soon">قريبًا</span>
+            </div>
+            <h3>تقديم كليه القضاه </h3>
+            <p>سيتم تفعيل الرابط عند توفر الفرصة، ويمكنك استبدال الرابط لاحقًا بسهولة.</p>
+            <a class="button" href="PUT_LINK_HERE" target="_blank" rel="noopener noreferrer">اضغط هنا لإضافة الرابط</a>
+          </article>
 
-  <footer class="footer"><h2><span class="gold">⚖</span> وزارة العدل KSA</h2><p>المنصة الرسمية لوزارة العدل في سيرفر <span class="gold">KSA</span>.</p><p>روابط سريعة</p><p>© 2026 بوابة التقديم | جميع الحقوق محفوظة</p></footer>
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🏛️</div>
+              <span class="status soon">قريبًا</span>
+            </div>
+            <h3>تقديم وزارة العدل </h3>
+            <p>هذا القسم مخصص للطلبات الوزارية أو التقديمات الرسمية داخل الوزارة.</p>
+            <a class="button" href="PUT_LINK_HERE" target="_blank" rel="noopener noreferrer">اضغط هنا لإضافة الرابط</a>
+          </article>
+        </div>
+
+        <div class="note-box">
+          ملاحظة: استبدل كل عنوان <strong>PUT_LINK_HERE</strong> بالرابط الصحيح فور توفره، ويمكنك تغيير حالة كل بطاقة من <strong>مفتوح</strong> إلى <strong>قريبًا</strong> أو العكس حسب الحاجة.
+        </div>
+      </section>
+
+      <section id="القيادات">
+        <div class="section-head">
+          <h2>القيادات</h2>
+          <p>أسماء القيادات الحالية والمساحات المتاحة للوظائف الشاغرة.</p>
+        </div>
+
+        <div class="leaders-grid">
+          <article class="leader-card">
+            <div class="avatar">أ</div>
+            <h3>أبو عكس المطيري</h3>
+            <p>القيادة الحالية في البوابة، مع تنسيق أولي وتوجيه للمسارات الإدارية والرسمية.</p>
+          </article>
+
+          <article class="leader-card">
+            <div class="avatar">ش</div>
+            <h3> عبدالله الحربي</h3>
+            <p>مكان مخصص لاسم شاغر، يمكنك استبداله لاحقًا باسم الموظف المناسب.</p>
+          </article>
+
+          <article class="leader-card">
+            <div class="avatar">ش</div>
+            <h3>اسم شاغر 2</h3>
+            <p>مكان مخصص لاسم شاغر، ويمكنك إدخاله مباشرة عند توفره.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="الرتب">
+        <div class="section-head">
+          <h2>الرتب</h2>
+          <p>هيكل الرتب المتاحة في النظام الرسمي.</p>
+        </div>
+
+        <div class="ranks-grid">
+          <article class="rank-card">
+            <h3>محامي</h3>
+            <p>الدرجة الأساسية في المسار المهني.</p>
+          </article>
+          <article class="rank-card">
+            <h3>محامي متمكن</h3>
+            <p>مستوى إضافي يبرز الخبرة والتمرس المهني.</p>
+          </article>
+          <article class="rank-card">
+            <h3>محامي متمرس</h3>
+            <p>مستوى يتطلب خبرة عملية أكثر واستقراراً في الأداء.</p>
+          </article>
+          <article class="rank-card">
+            <h3>محامي خبير</h3>
+            <p>مستوى متقدم يمثّل الخبرة القانونية العميقة.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="القضاة">
+        <div class="section-head">
+          <h2>القضاة</h2>
+          <p>السلم الوظيفي للقضاة مع تصنيفات الخبرة والاختصاص.</p>
+        </div>
+
+        <ul class="phase-list">
+          <li><span>1</span> قاضي</li>
+          <li><span>2</span> قاضي متمكن</li>
+          <li><span>3</span> قاضي متمرس</li>
+          <li><span>4</span> قاضي خبير</li>
+          <li><span>5</span> قاضي محترف</li>
+          <li><span>6</span> قاضي محكمة عليا</li>
+        </ul>
+      </section>
+
+      <section id="المناصب">
+        <div class="section-head">
+          <h2>المناصب</h2>
+          <p>هيكل المناصب القيادية في الوزارة.</p>
+        </div>
+
+        <div class="positions-grid">
+          <article class="position-card">
+            <div class="avatar">وز</div>
+            <h3>وزير العدل</h3>
+            <p>المنصب الأول في القيادة العليا للوزارة.</p>
+          </article>
+
+          <article class="position-card">
+            <div class="avatar">ن</div>
+            <h3>نائب وزير العدل</h3>
+            <p>مساعد مباشر في القيادة التنفيذية والتنسيق الإداري.</p>
+          </article>
+
+          <article class="position-card">
+            <div class="avatar">م</div>
+            <h3>مستشار وزير العدل</h3>
+            <p>منصب استشاري يساعد في اتخاذ القرار وتوجيه السياسات.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 بوابة التقديم | جميع الحقوق محفوظة
+  </footer>
+
   <script>
+    const loader = document.getElementById('loader');
     const themeToggle = document.getElementById('themeToggle');
-    let savedTheme = 'dark';
-    try { savedTheme = localStorage.getItem('theme') || 'dark'; } catch (error) {}
+    const savedTheme = localStorage.getItem('theme') || 'light';
+
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
-      try { localStorage.setItem('theme', theme); } catch (error) {}
-      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
-      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
+      localStorage.setItem('theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
     }
+
     applyTheme(savedTheme);
-    themeToggle.addEventListener('click', () => applyTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(currentTheme);
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        loader.classList.add('hidden');
+      }, 1400);
+    });
   </script>
 </body>
 </html>
